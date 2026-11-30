@@ -33,7 +33,8 @@ const MadinahIcon = () => (
 );
 
 // ===================== قائمة المحطات =====================
-// live: بث مباشر حقيقي — reciter: إذاعة على مدار الساعة بتلاوات مسجّلة
+// الإذاعات والحرمين: بث مباشر. القرّاء: ملفات السور من mp3quran تتشغّل ورا بعض زي الإذاعة
+// (ملفات السور بتتحمّل دقايق قدّام، فمبتقطّعش على نت الموبايل زي البث المباشر)
 const GROUPS = [
   {
     id: "radios",
@@ -57,26 +58,44 @@ const GROUPS = [
   {
     id: "reciters",
     title: "🎙️ إذاعات القرّاء",
-    badge: "تلاوات على مدار الساعة",
+    badge: "القرآن كاملاً سورة بعد سورة",
     stations: [
-      { id: "minshawi_mj", name: "محمد صديق المنشاوي - مجوّد", url: "https://qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad" },
-      { id: "minshawi", name: "محمد صديق المنشاوي - مرتّل", url: "https://qurango.net/radio/mohammed_siddiq_alminshawi" },
-      { id: "basit_mj", name: "عبد الباسط عبد الصمد - مجوّد", url: "https://qurango.net/radio/abdulbasit_abdulsamad_mojawwad" },
-      { id: "basit", name: "عبد الباسط عبد الصمد - مرتّل", url: "https://qurango.net/radio/abdulbasit_abdulsamad" },
-      { id: "hussary", name: "محمود خليل الحصري", url: "https://qurango.net/radio/mahmoud_khalil_alhussary" },
-      { id: "tablawi", name: "محمد محمود الطبلاوي", url: "https://qurango.net/radio/mohammad_altablaway" },
-      { id: "banna", name: "محمود علي البنا - مجوّد", url: "https://qurango.net/radio/mahmoud_ali__albanna_mojawwad" },
-      { id: "mustafa", name: "مصطفى إسماعيل", url: "https://qurango.net/radio/mustafa_ismail" },
-      { id: "sudais", name: "عبد الرحمن السديس", url: "https://qurango.net/radio/abdulrahman_alsudaes" },
-      { id: "shuraim", name: "سعود الشريم", url: "https://qurango.net/radio/saud_alshuraim" },
-      { id: "maher", name: "ماهر المعيقلي", url: "https://qurango.net/radio/maher" },
-      { id: "afasy", name: "مشاري العفاسي", url: "https://qurango.net/radio/mishary_alafasi" },
-      { id: "huthaifi", name: "علي الحذيفي", url: "https://qurango.net/radio/ali_alhuthaifi" },
-      { id: "dosari", name: "ياسر الدوسري", url: "https://qurango.net/radio/yasser_aldosari" },
-      { id: "jibreel", name: "محمد جبريل", url: "https://qurango.net/radio/mohammed_jibreel" },
+      { id: "minshawi_mj", name: "محمد صديق المنشاوي - مجوّد", server: "muhammad-minshawi/r2" },
+      { id: "minshawi", name: "محمد صديق المنشاوي - مرتّل", server: "muhammad-minshawi/r1" },
+      { id: "basit_mj", name: "عبد الباسط عبد الصمد - مجوّد", server: "abdulbasit-abdulsamad/r1" },
+      { id: "basit", name: "عبد الباسط عبد الصمد - مرتّل", server: "abdulbasit-abdulsamad/r3" },
+      { id: "hussary", name: "محمود خليل الحصري", server: "mahmoud-husary/r1" },
+      { id: "tablawi", name: "محمد محمود الطبلاوي", server: "muhammad-tablawi/r2" },
+      { id: "banna", name: "محمود علي البنا - مجوّد", server: "mahmoud-banna/r2" },
+      { id: "mustafa", name: "مصطفى إسماعيل", server: "mustafa-ismail/r2" },
+      { id: "sudais", name: "عبد الرحمن السديس", server: "abdulrahman-sudais/r1" },
+      { id: "shuraim", name: "سعود الشريم", server: "saud-shuraim/r1" },
+      { id: "maher", name: "ماهر المعيقلي", server: "maher-muaiqly/r1" },
+      { id: "afasy", name: "مشاري العفاسي", server: "mishary-alafasy/r1" },
+      { id: "huthaifi", name: "علي الحذيفي", server: "ali-hudhaifi/r1" },
+      { id: "dosari", name: "ياسر الدوسري", server: "yasser-dosari/r1" },
+      { id: "jibreel", name: "محمد جبريل", server: "muhammad-jibreel/r1" },
     ],
   },
 ];
+
+const SURAHS = [
+  "الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس",
+  "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه",
+  "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم",
+  "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر",
+  "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق",
+  "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة",
+  "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج",
+  "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس",
+  "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد",
+  "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات",
+  "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر",
+  "المسد", "الإخلاص", "الفلق", "الناس",
+];
+
+const surahUrl = (station, n) =>
+  `https://cdn.mp3quran.net/audio/${station.server}/${String(n).padStart(3, "0")}.mp3`;
 
 const ALL = GROUPS.flatMap((g) => g.stations);
 const byId = Object.fromEntries(ALL.map((s) => [s.id, s]));
@@ -84,6 +103,12 @@ const byId = Object.fromEntries(ALL.map((s) => [s.id, s]));
 // ===================== فحص حالة البث =====================
 // HLS: نطلب ملف القائمة. الإذاعات العادية: نجرب نحمّل جزء صغير ثم نقطع فوراً.
 function probe(station) {
+  if (station.server) {
+    // نتأكد إن سيرفر الملفات بيرد (طلب صغير من غير تحميل صوت)
+    return fetch(surahUrl(station, 1), { method: "HEAD", mode: "no-cors", cache: "no-store" })
+      .then(() => "up")
+      .catch(() => "down");
+  }
   if (station.hls) {
     return fetch(station.url, { cache: "no-store" })
       .then((r) => (r.ok ? "up" : "down"))
@@ -215,6 +240,10 @@ export default function App() {
   const hlsRef = useRef(null);
   const retryRef = useRef(0);
   const stallRef = useRef(null);
+  const wantPlayRef = useRef(false); // المستخدم عايز الصوت شغال (علشان نفرّق بين إيقافه وبين تبديل المحطة)
+  const probingRef = useRef(true);
+  const lastPlayRef = useRef(0); // وقت آخر اختيار محطة (علشان نتجاهل الضغطة المزدوجة بالغلط)
+  const [surah, setSurah] = useState(null); // رقم السورة الحالية لإذاعات القرّاء
 
   // توليد النجوم
   useEffect(() => {
@@ -235,10 +264,18 @@ export default function App() {
     const queue = [...ALL];
     setStatus(Object.fromEntries(ALL.map((s) => [s.id, "checking"])));
     const worker = async () => {
-      while (queue.length && !cancelled) {
+      while (queue.length && !cancelled && probingRef.current) {
         const s = queue.shift();
         const r = await probe(s);
         if (!cancelled) setStatus((prev) => ({ ...prev, [s.id]: r }));
+      }
+      // المحطات اللي ملحقناش نفحصها: رمادي (غير معروف) بدل أصفر
+      if (!probingRef.current && !cancelled) {
+        setStatus((prev) => {
+          const next = { ...prev };
+          for (const s of queue) if (next[s.id] === "checking") next[s.id] = "unknown";
+          return next;
+        });
       }
     };
     worker(); worker(); worker();
@@ -253,10 +290,15 @@ export default function App() {
   };
 
   // ربط مصدر الصوت بمشغّل واحد مشترك
-  const load = useCallback((station) => {
+  const load = useCallback((station, surahNo, resumeAt) => {
     const audio = audioRef.current;
     detach();
-    if (station.hls && !audio.canPlayType("application/vnd.apple.mpegurl") && Hls.isSupported()) {
+    if (station.server) {
+      audio.src = surahUrl(station, surahNo);
+      if (resumeAt) {
+        audio.addEventListener("loadedmetadata", () => { audio.currentTime = resumeAt; }, { once: true });
+      }
+    } else if (station.hls && !audio.canPlayType("application/vnd.apple.mpegurl") && Hls.isSupported()) {
       const hls = new Hls({ enableWorker: true });
       hls.on(Hls.Events.ERROR, (e, data) => {
         if (!data.fatal) return;
@@ -273,20 +315,29 @@ export default function App() {
     }
   }, []);
 
-  const play = useCallback((id) => {
+  const play = useCallback((id, surahNo) => {
     const station = byId[id];
     const audio = audioRef.current;
+    probingRef.current = false;
+    wantPlayRef.current = true;
+    lastPlayRef.current = Date.now();
     retryRef.current = 0;
+    // إذاعة القارئ تبدأ من سورة عشوائية زي الراديو، وبعدها السور بالترتيب
+    const n = station.server ? surahNo || 1 + Math.floor(Math.random() * 114) : null;
     setCurrent(id);
+    setSurah(n);
     setPlayState("loading");
-    load(station);
-    audio.play().catch(() => setPlayState("error"));
+    load(station, n);
+    audio.play().catch((e) => {
+      if (e && e.name === "AbortError") return; // اتلغى علشان المستخدم اختار حاجة تانية
+      setPlayState("error");
+    });
 
     // اسم الإذاعة على شاشة القفل
     if ("mediaSession" in navigator) {
       navigator.mediaSession.metadata = new MediaMetadata({
-        title: station.name,
-        artist: "إذاعات لايف",
+        title: n ? `سورة ${SURAHS[n - 1]}` : station.name,
+        artist: n ? station.name : "إذاعات لايف",
         artwork: [
           { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
           { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
@@ -295,26 +346,49 @@ export default function App() {
     }
   }, [load]);
 
+  const pause = () => {
+    wantPlayRef.current = false;
+    clearStall();
+    audioRef.current.pause();
+    setPlayState("paused");
+  };
+
   const toggle = () => {
     const audio = audioRef.current;
     if (!current) return;
-    if (playState === "playing" || playState === "loading") {
-      audio.pause();
-    } else if (byId[current].hls && hlsRef.current) {
+    if (playState === "loading") return; // لسه بيتصل — الضغطة التانية متوقفوش
+    if (Date.now() - lastPlayRef.current < 1000) return; // ضغطة مزدوجة بالغلط
+    if (playState === "playing") {
+      pause();
+    } else if (playState === "paused" && (byId[current].server || hlsRef.current)) {
+      // السور والحرمين: نكمّل من مكان ما وقفنا
+      wantPlayRef.current = true;
+      setPlayState("loading");
       audio.play().catch(() => setPlayState("error"));
+    } else if (byId[current].server && playState === "error") {
+      play(current, surah);
     } else {
       // البث المباشر: نعيد التحميل علشان نرجع للحظة الحالية مش للي فات
       play(current);
     }
   };
 
+  const nextSurah = (step = 1) => {
+    if (!current || !byId[current].server) return;
+    const n = ((surah - 1 + step + 114) % 114) + 1;
+    play(current, n);
+  };
+
   const stop = () => {
     const audio = audioRef.current;
+    wantPlayRef.current = false;
+    clearStall();
     audio.pause();
     detach();
     audio.removeAttribute("src");
     audio.load();
     setCurrent(null);
+    setSurah(null);
     setPlayState("idle");
   };
 
@@ -322,8 +396,13 @@ export default function App() {
   useEffect(() => {
     if (!("mediaSession" in navigator)) return;
     navigator.mediaSession.setActionHandler("play", () => toggle());
-    navigator.mediaSession.setActionHandler("pause", () => audioRef.current.pause());
+    navigator.mediaSession.setActionHandler("pause", () => pause());
     try { navigator.mediaSession.setActionHandler("stop", () => stop()); } catch { /* غير مدعوم */ }
+    const isPlaylist = current && byId[current].server;
+    try {
+      navigator.mediaSession.setActionHandler("nexttrack", isPlaylist ? () => nextSurah(1) : null);
+      navigator.mediaSession.setActionHandler("previoustrack", isPlaylist ? () => nextSurah(-1) : null);
+    } catch { /* غير مدعوم */ }
   });
 
   // أحداث المشغّل
@@ -340,8 +419,9 @@ export default function App() {
     const id = current;
     stallRef.current = setTimeout(() => {
       stallRef.current = null;
-      if (!id || audioRef.current.paused) return;
-      load(byId[id]);
+      if (!id || !wantPlayRef.current) return;
+      const st = byId[id];
+      load(st, surah, st.server ? audioRef.current.currentTime : undefined);
       audioRef.current.play().catch(() => {});
     }, 10000);
   };
@@ -359,13 +439,18 @@ export default function App() {
     if (retryRef.current < 2) {
       retryRef.current += 1;
       setTimeout(() => {
-        load(byId[current]);
+        if (!wantPlayRef.current) return;
+        load(byId[current], surah);
         audioRef.current.play().catch(() => {});
       }, 2000);
       return;
     }
     setPlayState("error");
     setStatus((p) => ({ ...p, [current]: "down" }));
+  };
+
+  const onEnded = () => {
+    if (current && byId[current].server && wantPlayRef.current) nextSurah(1);
   };
 
   // مشاركة رابط الموقع
@@ -464,9 +549,12 @@ export default function App() {
         onPlaying={onPlaying}
         onWaiting={onWaiting}
         onPause={() => {
+          // الإيقاف اللي بيحصل لوحده وقت تبديل المحطة/السورة مش إيقاف من المستخدم
+          if (wantPlayRef.current) return;
           clearStall();
           setPlayState((s) => (s === "error" ? s : "paused"));
         }}
+        onEnded={onEnded}
         onError={onError}
       />
 
@@ -486,8 +574,14 @@ export default function App() {
                 ? "متوقف مؤقتاً"
                 : "يُذاع الآن"}
             </small>
-            <b>{byId[current].name}</b>
+            <b>{surah ? `سورة ${SURAHS[surah - 1]} — ${byId[current].name}` : byId[current].name}</b>
           </div>
+          {surah && (
+            <div className="np-skip">
+              <button onClick={() => nextSurah(-1)} aria-label="السورة السابقة">⏮</button>
+              <button onClick={() => nextSurah(1)} aria-label="السورة التالية">⏭</button>
+            </div>
+          )}
           <button className="np-close" onClick={stop} aria-label="إيقاف">✕</button>
         </div>
       )}

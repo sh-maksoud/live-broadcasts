@@ -341,3 +341,16 @@ footer {
   background: rgba(212, 175, 55, 0.1);
   flex-shrink: 0;
 }
+
+/* أزرار السورة السابقة / التالية */
+.np-skip { display: flex; gap: 4px; }
+.np-skip button {
+  background: rgba(212, 175, 55, 0.12);
+  border: none;
+  color: var(--accent-gold);
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  font-size: 0.9rem;
+  cursor: pointer;
+}
