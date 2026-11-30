@@ -10,3 +10,10 @@ createRoot(document.getElementById('root')).render(
     <Analytics />
   </StrictMode>,
 )
+
+// تفعيل التثبيت كتطبيق (على الموقع المرفوع بس، مش أثناء التطوير)
+if ('serviceWorker' in navigator && import.meta.env.PROD) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('/sw.js').catch(() => {})
+  })
+}
