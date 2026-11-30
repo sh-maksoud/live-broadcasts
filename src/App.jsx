@@ -59,21 +59,21 @@ const GROUPS = [
     title: "🎙️ إذاعات القرّاء",
     badge: "تلاوات على مدار الساعة",
     stations: [
-      { id: "minshawi_mj", name: "محمد صديق المنشاوي - مجوّد", url: "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad" },
-      { id: "minshawi", name: "محمد صديق المنشاوي - مرتّل", url: "https://backup.qurango.net/radio/mohammed_siddiq_alminshawi" },
-      { id: "basit_mj", name: "عبد الباسط عبد الصمد - مجوّد", url: "https://backup.qurango.net/radio/abdulbasit_abdulsamad_mojawwad" },
-      { id: "basit", name: "عبد الباسط عبد الصمد - مرتّل", url: "https://backup.qurango.net/radio/abdulbasit_abdulsamad" },
-      { id: "hussary", name: "محمود خليل الحصري", url: "https://backup.qurango.net/radio/mahmoud_khalil_alhussary" },
-      { id: "tablawi", name: "محمد محمود الطبلاوي", url: "https://backup.qurango.net/radio/mohammad_altablaway" },
-      { id: "banna", name: "محمود علي البنا - مجوّد", url: "https://backup.qurango.net/radio/mahmoud_ali__albanna_mojawwad" },
-      { id: "mustafa", name: "مصطفى إسماعيل", url: "https://backup.qurango.net/radio/mustafa_ismail" },
-      { id: "sudais", name: "عبد الرحمن السديس", url: "https://backup.qurango.net/radio/abdulrahman_alsudaes" },
-      { id: "shuraim", name: "سعود الشريم", url: "https://backup.qurango.net/radio/saud_alshuraim" },
-      { id: "maher", name: "ماهر المعيقلي", url: "https://backup.qurango.net/radio/maher" },
-      { id: "afasy", name: "مشاري العفاسي", url: "https://backup.qurango.net/radio/mishary_alafasi" },
-      { id: "huthaifi", name: "علي الحذيفي", url: "https://backup.qurango.net/radio/ali_alhuthaifi" },
-      { id: "dosari", name: "ياسر الدوسري", url: "https://backup.qurango.net/radio/yasser_aldosari" },
-      { id: "jibreel", name: "محمد جبريل", url: "https://backup.qurango.net/radio/mohammed_jibreel" },
+      { id: "minshawi_mj", name: "محمد صديق المنشاوي - مجوّد", url: "https://qurango.net/radio/mohammed_siddiq_alminshawi_mojawwad" },
+      { id: "minshawi", name: "محمد صديق المنشاوي - مرتّل", url: "https://qurango.net/radio/mohammed_siddiq_alminshawi" },
+      { id: "basit_mj", name: "عبد الباسط عبد الصمد - مجوّد", url: "https://qurango.net/radio/abdulbasit_abdulsamad_mojawwad" },
+      { id: "basit", name: "عبد الباسط عبد الصمد - مرتّل", url: "https://qurango.net/radio/abdulbasit_abdulsamad" },
+      { id: "hussary", name: "محمود خليل الحصري", url: "https://qurango.net/radio/mahmoud_khalil_alhussary" },
+      { id: "tablawi", name: "محمد محمود الطبلاوي", url: "https://qurango.net/radio/mohammad_altablaway" },
+      { id: "banna", name: "محمود علي البنا - مجوّد", url: "https://qurango.net/radio/mahmoud_ali__albanna_mojawwad" },
+      { id: "mustafa", name: "مصطفى إسماعيل", url: "https://qurango.net/radio/mustafa_ismail" },
+      { id: "sudais", name: "عبد الرحمن السديس", url: "https://qurango.net/radio/abdulrahman_alsudaes" },
+      { id: "shuraim", name: "سعود الشريم", url: "https://qurango.net/radio/saud_alshuraim" },
+      { id: "maher", name: "ماهر المعيقلي", url: "https://qurango.net/radio/maher" },
+      { id: "afasy", name: "مشاري العفاسي", url: "https://qurango.net/radio/mishary_alafasi" },
+      { id: "huthaifi", name: "علي الحذيفي", url: "https://qurango.net/radio/ali_alhuthaifi" },
+      { id: "dosari", name: "ياسر الدوسري", url: "https://qurango.net/radio/yasser_aldosari" },
+      { id: "jibreel", name: "محمد جبريل", url: "https://qurango.net/radio/mohammed_jibreel" },
     ],
   },
 ];
@@ -214,6 +214,7 @@ export default function App() {
   const audioRef = useRef(null);
   const hlsRef = useRef(null);
   const retryRef = useRef(0);
+  const stallRef = useRef(null);
 
   // توليد النجوم
   useEffect(() => {
@@ -326,7 +327,27 @@ export default function App() {
   });
 
   // أحداث المشغّل
+  // لو البث علّق (بيحمّل) أكتر من 10 ثواني، نعيد الاتصال تلقائياً
+  const clearStall = () => {
+    if (stallRef.current) {
+      clearTimeout(stallRef.current);
+      stallRef.current = null;
+    }
+  };
+  const onWaiting = () => {
+    setPlayState("loading");
+    clearStall();
+    const id = current;
+    stallRef.current = setTimeout(() => {
+      stallRef.current = null;
+      if (!id || audioRef.current.paused) return;
+      load(byId[id]);
+      audioRef.current.play().catch(() => {});
+    }, 10000);
+  };
+
   const onPlaying = () => {
+    clearStall();
     retryRef.current = 0;
     setPlayState("playing");
     setStatus((p) => ({ ...p, [current]: "up" }));
@@ -441,8 +462,11 @@ export default function App() {
         ref={audioRef}
         preload="none"
         onPlaying={onPlaying}
-        onWaiting={() => setPlayState("loading")}
-        onPause={() => setPlayState((s) => (s === "error" ? s : "paused"))}
+        onWaiting={onWaiting}
+        onPause={() => {
+          clearStall();
+          setPlayState((s) => (s === "error" ? s : "paused"));
+        }}
         onError={onError}
       />
 
