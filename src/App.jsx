@@ -490,9 +490,33 @@ export default function App() {
 
       <div className="container">
         <header>
-          <div className="moon-icon">🌙</div>
+          {/* الهلال المتحرك */}
+          <div className="crescent-wrap" aria-hidden="true">
+            <svg className="crescent" viewBox="0 0 120 120">
+              <defs>
+                <linearGradient id="moonGold" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stopColor="#fff3c4" />
+                  <stop offset="45%" stopColor="#f0cf6a" />
+                  <stop offset="100%" stopColor="#b8892a" />
+                </linearGradient>
+                <mask id="moonCut">
+                  <rect width="120" height="120" fill="white" />
+                  <circle cx="74" cy="48" r="38" fill="black" />
+                </mask>
+              </defs>
+              <circle cx="56" cy="62" r="44" fill="url(#moonGold)" mask="url(#moonCut)" />
+              <path
+                className="moon-star"
+                d="M92 74 l3.2 7 7.6 0.8 -5.7 5.1 1.6 7.5 -6.7-3.9 -6.7 3.9 1.6-7.5 -5.7-5.1 7.6-0.8z"
+                fill="#fff3c4"
+              />
+            </svg>
+          </div>
           <p className="subtitle">أشهد أن لا إله إلا الله محمد رسول الله</p>
-          <h1>إذاعات لايف</h1>
+          <h1 className="site-title">
+            <span className="title-text">إذاعات لايف</span>
+            <span className="live-badge"><i />LIVE</span>
+          </h1>
           <button className="share-btn" onClick={share}>
             {shareMsg || "↗ شارك الموقع"}
           </button>
