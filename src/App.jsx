@@ -56,6 +56,15 @@ const GROUPS = [
     ],
   },
   {
+    id: "special",
+    title: "📖 إذاعات خاصة",
+    badge: "على مدار الساعة",
+    stations: [
+      { id: "baqarah", name: "إذاعة سورة البقرة", url: "https://qurango.net/radio/albaqarah" },
+      { id: "roqiah", name: "إذاعة الرقية الشرعية", url: "https://qurango.net/radio/roqiah" },
+    ],
+  },
+  {
     id: "reciters",
     title: "🎙️ إذاعات القرّاء",
     badge: "القرآن كاملاً سورة بعد سورة",
